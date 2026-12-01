@@ -150,8 +150,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #ff95c2;outline-offset:4p
 .mobile-location{display:flex;align-items:center;gap:6px;width:185px;height:27px;padding:2px 16px 4px;border-radius:99px;background:#fec4dd;color:#cc236b;font-size:16px;line-height:21px;font-weight:300;white-space:nowrap}
 .mobile-location::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
 
-.mobile .layout-76{height:auto;padding-top:68px}
-.mobile .layout-101{top:20px}
+.mobile .layout-76{height:auto;padding-top:41px}
+.mobile .layout-101{top:16px;right:24px;left:auto}
 .projects-mobile .layout-86{width:100%;padding-inline:24px}
 .projects-mobile :is(.layout-87,.layout-88,.layout-90,.layout-91,.layout-92){width:100%;min-width:0}
 .projects-mobile .layout-92{height:auto;aspect-ratio:354 / 209.182}
