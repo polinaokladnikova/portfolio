@@ -3,7 +3,7 @@ function fitLayout() {
   const width = document.documentElement.clientWidth;
   const mobile = window.matchMedia('(max-width:719px)').matches;
   const section = document.querySelector(mobile ? '.mobile' : '.desktop');
-  const designWidth = mobile ? 402 : Math.max(width, 1272);
+  const designWidth = mobile ? (section.classList.contains('projects-mobile') ? width : 402) : Math.max(width, 1272);
   section.style.width = designWidth + 'px';
   section.style.zoom = width / designWidth;
 }
