@@ -56,3 +56,21 @@ for (const target of document.querySelectorAll('.desktop .project-link, .desktop
   window.addEventListener('pagehide', hideBadge);
   desktopPointer.addEventListener('change', hideBadge);
 }
+
+for (const card of document.querySelectorAll('[data-passport]')) {
+  card.addEventListener('click', event => {
+    if (!event.target.closest('a') && !window.getSelection().toString()) card.querySelector('a').click();
+  });
+}
+
+const mobileTitle = document.querySelector('.projects-mobile .layout-90');
+if (mobileTitle) {
+  function fitTitle() {
+    if (!mobileTitle.clientWidth) return;
+    const lineWidth = mobileTitle.firstElementChild.offsetWidth;
+    const scale = Math.min(1, (mobileTitle.clientWidth - 1) / lineWidth);
+    mobileTitle.style.setProperty('--title-scale', scale);
+  }
+  new ResizeObserver(fitTitle).observe(mobileTitle);
+  document.fonts.ready.then(fitTitle);
+}

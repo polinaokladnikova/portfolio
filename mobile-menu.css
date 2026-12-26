@@ -1,0 +1,15 @@
+@media (max-width:719px) {
+  .mobile .layout-101 { position:fixed; z-index:5; pointer-events:none; }
+  .mobile .layout-101 > * { pointer-events:auto; }
+  .menu-trigger, header > button {
+    transition:opacity 250ms ease-out, transform 250ms ease-out;
+  }
+  .mobile .layout-101 > .menu-away, header > button.menu-away {
+    pointer-events:none;
+    opacity:0;
+    transform:translateY(-12px);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .menu-trigger, header > button { transition:none; }
+}
