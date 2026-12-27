@@ -3,11 +3,10 @@ body{background:#111;color:white;font:300 16px "Helvetica Neue",Helvetica,Arial,
 button,a{color:inherit;font:inherit;cursor:pointer;background:none;padding:0;border:0;text-decoration:none}
 a:hover,nav a[aria-current]{color:#ff95c2}
 article{position:relative;margin:auto}
-.wide{width:1200px;height:15760px}
-.phone{width:402px;height:13402.56px}
+.wide{width:1200px;height:15835px}
+.phone{width:402px;height:13424.68px}
 article>*{position:absolute}
 .copy{white-space:pre-line;transform-origin:top left}
-.back-arrow{border:solid #ff95c2;border-width:0 0 2px 2px;rotate:45deg;width:9px!important;height:9px!important}
  .figure{display:block}
 .rail{
   position:fixed;left:2.5vw;z-index:2;display:grid;gap:6px;
@@ -22,7 +21,7 @@ article>*{position:absolute}
   position:absolute;left:24px;white-space:nowrap;opacity:0;
   transform:translateX(-5px);transition:opacity .35s ease,transform .35s ease;background:#111;padding:0 4px;
 }
-.rail:is(:hover,:focus-within) span{opacity:1;transform:translateX(0)}
+.rail:is(:hover,:has(a:focus-visible)) span{opacity:1;transform:translateX(0)}
 video{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.rail span{transition:none}}
 header,.phone{display:none}
@@ -56,3 +55,17 @@ header .menu{position:fixed;top:61px;right:24px;color:white;font-weight:400}
 header > button{position:fixed;top:13px;right:24px;width:40px;height:40px}
 .mobile-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#ff95c2;font-size:16px;line-height:22px}
 .mobile-back::before{content:"";width:8px;height:8px;border-left:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin-left:2px}
+
+.case-header{position:absolute;top:0;left:0;width:100%;z-index:1}
+.case-header a:hover{color:white}
+.return-link{display:flex;align-items:center;gap:8px;color:#ff95c2;font-size:20px;line-height:26px}
+.return-link::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-left:3px}
+.return-link,.mobile-back{transition:color .22s ease,transform .18s ease-out}
+.return-link:hover,.mobile-back:hover{color:#ef6ba6}
+.return-link:active,.mobile-back:active{transform:scale(.95)}
+.rail a:focus:not(:focus-visible){outline:none}
+@media(max-width:719px){.case-header{display:none}}
+@media(prefers-reduced-motion:reduce){.return-link,.mobile-back{transition:none}}
+
+.wide video{clip-path:inset(0 round 20px)}
+.phone video{clip-path:inset(0 round 16px)}

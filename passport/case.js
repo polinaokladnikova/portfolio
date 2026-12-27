@@ -42,6 +42,10 @@ document.querySelectorAll('video').forEach(video => playback.observe(video));
 function layout(){
   const mobile = matchMedia('(max-width:719px)').matches;
   const width = document.documentElement.clientWidth;
+  const header = document.querySelector('.case-header');
+  const headerWidth = Math.max(width,1272);
+  header.style.width = headerWidth + 'px';
+  header.style.zoom = width / headerWidth;
   const scale = mobile ? width / 402 : Math.min(1,width / 1600);
   const page = document.querySelector(mobile ? '.phone' : '.wide');
   page.style.zoom = scale;
@@ -62,11 +66,15 @@ function layout(){
 }
 function navigate(){
   const index = Number(location.hash.split('-')[1]);
-  if(stops[index] !== undefined) window.scrollTo(0,index===0 ? 0 : stops[index]-offset);
+  if(stops[index] !== undefined) window.scrollTo({
+    top: index === 0 ? 0 : stops[index] - offset,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  });
 }
 for(const link of document.querySelectorAll('nav a[href^="#"]')){
   link.onclick = event => {
     event.preventDefault();
+    if (event.detail > 0) link.blur();
     closeMenu();
     history.pushState(null,'',link.hash);
     navigate();
