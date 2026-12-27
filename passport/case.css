@@ -3,7 +3,7 @@ body{background:#111;color:white;font:300 16px "Helvetica Neue",Helvetica,Arial,
 button,a{color:inherit;font:inherit;cursor:pointer;background:none;padding:0;border:0;text-decoration:none}
 a:hover,nav a[aria-current]{color:#ff95c2}
 article{position:relative;margin:auto}
-.wide{width:1200px;height:15835px}
+.wide{width:1200px;height:15879px}
 .phone{width:402px;height:13424.68px}
 article>*{position:absolute}
 .copy{white-space:pre-line;transform-origin:top left}
